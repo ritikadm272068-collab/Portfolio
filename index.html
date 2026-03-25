@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ritika Raj – Finance & FP&A Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1614;
+    --cream: #f7f3ee;
+    --warm: #e8ddd0;
+    --gold: #b8975a;
+    --gold-light: #d4b07a;
+    --muted: #7a6f65;
+    --accent: #2c4a3e;
+    --accent-light: #3d6b5a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 5%;
+    background: rgba(247,243,238,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(184,151,90,0.18);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--ink); }
+  .nav-links { display: flex; gap: 2.2rem; }
+  .nav-links a {
+    text-decoration: none; font-size: 0.78rem;
+    letter-spacing: 0.13em; text-transform: uppercase;
+    color: var(--muted); transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    position: relative; overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 6% 6rem 8%; position: relative; z-index: 2;
+  }
+  .hero-tag {
+    font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.4rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-tag::before { content:''; display:inline-block; width:32px; height:1px; background:var(--gold); }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.2rem, 5.5vw, 5.2rem);
+    line-height: 1.08; font-weight: 700; margin-bottom: 1.6rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-desc { font-size: 1rem; color: var(--muted); max-width: 420px; margin-bottom: 0.8rem; line-height: 1.8; }
+  .hero-edu {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: rgba(44,74,62,0.07); border-left: 3px solid var(--gold);
+    padding: 0.55rem 1rem; margin-bottom: 2.4rem;
+    font-size: 0.82rem; color: var(--accent); font-weight: 500;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    background: var(--accent); color: #fff; text-decoration: none;
+    padding: 0.9rem 2rem; font-size: 0.78rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    transition: background 0.25s, gap 0.25s; width: fit-content;
+  }
+  .hero-cta:hover { background: var(--accent-light); gap: 1.2rem; }
+
+  .hero-right {
+    position: relative; background: var(--accent); overflow: hidden;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(-45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 28px);
+  }
+  .hero-right-inner {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: center;
+    align-items: flex-start; padding: 4rem;
+  }
+  .hero-right-title {
+    font-family: 'Playfair Display', serif; font-size: 1rem;
+    color: rgba(255,255,255,0.35); letter-spacing: 0.18em;
+    text-transform: uppercase; margin-bottom: 3rem;
+  }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; width: 100%; }
+  .stat-item { border-left: 2px solid var(--gold); padding-left: 1.4rem; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--gold-light); line-height: 1; margin-bottom: 0.4rem; }
+  .stat-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); }
+
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: var(--muted); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; z-index: 10;
+    animation: fadeInUp 1s 1.2s both;
+  }
+  .scroll-line { width:1px; height:40px; background:linear-gradient(to bottom, var(--gold), transparent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* SECTION COMMONS */
+  section { padding: 7rem 8%; }
+  .section-tag {
+    font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-tag::before { content:''; width:28px; height:1px; background:var(--gold); display:inline-block; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.15; margin-bottom: 1rem; color: var(--ink);
+  }
+  .section-intro { color: var(--muted); max-width: 600px; margin-bottom: 4rem; font-size: 0.95rem; }
+
+  /* ABOUT */
+  .about { background: var(--ink); color: var(--cream); }
+  .about .section-tag { color: var(--gold-light); }
+  .about .section-tag::before { background: var(--gold-light); }
+  .about .section-title { color: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; align-items: start; }
+  .about-text { font-size: 1rem; line-height: 1.85; color: rgba(247,243,238,0.8); }
+  .skills-list { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+  .skill-chip {
+    padding: 0.4rem 1rem; border: 1px solid rgba(184,151,90,0.4);
+    color: var(--gold-light); font-size: 0.73rem; letter-spacing: 0.1em;
+    text-transform: uppercase; transition: background 0.2s, border-color 0.2s;
+  }
+  .skill-chip:hover { background: rgba(184,151,90,0.12); border-color: var(--gold-light); }
+  .about-aside { border-left: 1px solid rgba(255,255,255,0.08); padding-left: 4rem; }
+  .about-detail { margin-bottom: 2rem; }
+  .about-detail-label { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+  .about-detail-val { font-size: 0.92rem; color: rgba(247,243,238,0.7); line-height: 1.6; }
+
+  /* EDUCATION */
+  .education { background: var(--warm); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .edu-card {
+    background: var(--cream); padding: 2.5rem;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .edu-card:hover { border-bottom-color: var(--gold); box-shadow: 0 12px 32px rgba(0,0,0,0.07); }
+  .edu-card .degree { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.4rem; }
+  .edu-card .institution { font-size: 0.8rem; letter-spacing: 0.08em; color: var(--accent); font-weight: 500; margin-bottom: 1rem; text-transform: uppercase; }
+  .edu-card .years { font-size: 0.78rem; color: var(--muted); margin-bottom: 1.2rem; }
+  .score-pill {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.45rem 1.1rem; font-size: 0.78rem; letter-spacing: 0.06em;
+  }
+  .score-pill.dark { background: var(--accent); color: #fff; }
+  .score-pill.outline { border: 1px solid rgba(44,74,62,0.35); color: var(--accent); }
+  .score-pill .score-num { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold-light); }
+  .score-pill.outline .score-num { color: var(--accent); }
+
+  /* FEATURED */
+  .featured {
+    background: linear-gradient(135deg, #2c4a3e 0%, #1a2e28 100%);
+    color: var(--cream); position: relative; overflow: hidden;
+  }
+  .featured::before {
+    content: 'FEATURED';
+    position: absolute; top: 3rem; right: 5%;
+    font-family: 'Playfair Display', serif; font-size: 8rem;
+    color: rgba(255,255,255,0.03); letter-spacing: 0.3em; white-space: nowrap;
+  }
+  .featured .section-tag { color: var(--gold-light); }
+  .featured .section-tag::before { background: var(--gold-light); }
+  .featured .section-title { color: var(--cream); }
+  .featured .section-intro { color: rgba(247,243,238,0.6); }
+  .featured-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(184,151,90,0.2);
+    padding: 3.5rem; position: relative; overflow: hidden;
+  }
+  .featured-card::before { content:''; position:absolute; top:0; left:0; width:4px; height:100%; background:var(--gold); }
+  .featured-card h3 { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--cream); margin-bottom:0.5rem; }
+  .featured-card .subtitle { font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-light); margin-bottom:2rem; }
+  .companies-row { display:flex; gap:0.8rem; flex-wrap:wrap; }
+  .company-tag {
+    padding: 0.4rem 1.1rem; background: rgba(184,151,90,0.12);
+    border: 1px solid rgba(184,151,90,0.3); font-size: 0.74rem;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light);
+  }
+  .featured-body { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; margin-top: 2.5rem; }
+  .featured-body p { color: rgba(247,243,238,0.75); font-size: 0.95rem; line-height: 1.85; }
+  .insight-list { list-style:none; display:flex; flex-direction:column; gap:1rem; }
+  .insight-list li { display:flex; gap:1rem; align-items:flex-start; font-size:0.88rem; color:rgba(247,243,238,0.7); line-height:1.6; }
+  .insight-list li::before { content:'◆'; color:var(--gold); font-size:0.6rem; margin-top:0.38rem; flex-shrink:0; }
+  .metrics-row {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem;
+    margin-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2.5rem;
+  }
+  .metric-item { text-align:center; }
+  .metric-num { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--gold-light); margin-bottom:0.3rem; }
+  .metric-desc { font-size:0.72rem; color:rgba(247,243,238,0.4); letter-spacing:0.08em; }
+
+  /* FINLATICS */
+  .finlatics { background: var(--ink); }
+  .finlatics .section-tag { color: var(--gold-light); }
+  .finlatics .section-tag::before { background: var(--gold-light); }
+  .finlatics .section-title { color: var(--cream); }
+  .finlatics .section-intro { color: rgba(247,243,238,0.55); }
+  .fin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+  .fin-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+    padding: 2.2rem; transition: border-color 0.25s, background 0.25s;
+  }
+  .fin-card:hover { border-color: rgba(184,151,90,0.35); background: rgba(255,255,255,0.07); }
+  .fin-card-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+  .fin-card h4 { font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--cream); margin-bottom:0.5rem; }
+  .fin-card p { font-size:0.84rem; color:rgba(247,243,238,0.6); line-height:1.7; }
+  .fin-learnings {
+    padding: 2.5rem; background: rgba(184,151,90,0.08); border-left: 3px solid var(--gold);
+  }
+  .fin-learnings h4 { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--gold-light); margin-bottom:1.2rem; }
+  .fin-learn-list { list-style:none; display:flex; flex-direction:column; gap:0.8rem; }
+  .fin-learn-list li { display:flex; gap:0.9rem; align-items:flex-start; font-size:0.86rem; color:rgba(247,243,238,0.7); line-height:1.6; }
+  .fin-learn-list li::before { content:'→'; color:var(--gold); flex-shrink:0; }
+
+  /* PROJECTS */
+  .projects { background: var(--cream); }
+  .projects-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  .proj-card {
+    background: var(--warm); padding: 2.5rem;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+  }
+  .proj-card:hover { border-bottom-color:var(--gold); transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,0.08); }
+  .proj-icon { width:42px; height:42px; background:var(--accent); display:flex; align-items:center; justify-content:center; margin-bottom:1.6rem; font-size:1.2rem; }
+  .proj-card h3 { font-family:'Playfair Display',serif; font-size:1.15rem; margin-bottom:0.5rem; }
+  .proj-card p { font-size:0.86rem; color:var(--muted); line-height:1.7; margin-bottom:1.4rem; }
+  .proj-tools { display:flex; gap:0.5rem; flex-wrap:wrap; }
+  .tool-badge { font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); border:1px solid rgba(44,74,62,0.25); padding:0.22rem 0.7rem; }
+
+  /* SIEMENS */
+  .siemens { background: var(--warm); }
+  .siemens-inner { display:grid; grid-template-columns:1fr 1.4fr; gap:6rem; align-items:start; }
+  .siemens-left { position:sticky; top:8rem; }
+  .siemens-left h2 { font-family:'Playfair Display',serif; font-size:2.3rem; line-height:1.15; margin-bottom:1rem; }
+  .siemens-left p { color:var(--muted); font-size:0.93rem; line-height:1.8; }
+  .siemens-badge { display:inline-block; margin-top:1.5rem; background:var(--accent); color:#fff; font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; padding:0.5rem 1.2rem; }
+  .siemens-right { display:flex; flex-direction:column; gap:1.5rem; }
+  .impact-card {
+    background: var(--cream); border: 1px solid rgba(0,0,0,0.06); padding:2rem 2.2rem;
+    display:flex; gap:2rem; align-items:flex-start;
+    transition:border-color 0.2s, box-shadow 0.2s;
+  }
+  .impact-card:hover { border-color:var(--gold); box-shadow:0 8px 24px rgba(0,0,0,0.06); }
+  .impact-card-num { font-family:'Playfair Display',serif; font-size:2.1rem; color:var(--gold); line-height:1; flex-shrink:0; min-width:70px; }
+  .impact-card h4 { font-size:0.9rem; margin-bottom:0.35rem; font-weight:500; }
+  .impact-card p { font-size:0.83rem; color:var(--muted); line-height:1.65; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); color: rgba(247,243,238,0.45);
+    padding: 4rem 8%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 2rem;
+  }
+  .footer-name { font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--cream); }
+  .footer-tagline { font-size:0.78rem; margin-top:0.3rem; }
+  .footer-links { display:flex; gap:2rem; }
+  .footer-links a { color:rgba(247,243,238,0.35); text-decoration:none; font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; transition:color 0.2s; }
+  .footer-links a:hover { color:var(--gold-light); }
+
+  /* ANIMATIONS */
+  @keyframes fadeInUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  .hero-tag  { animation: fadeInUp 0.7s 0.2s both; }
+  .hero h1   { animation: fadeInUp 0.7s 0.4s both; }
+  .hero-desc { animation: fadeInUp 0.7s 0.55s both; }
+  .hero-edu  { animation: fadeInUp 0.7s 0.7s both; }
+  .hero-cta  { animation: fadeInUp 0.7s 0.85s both; }
+  .stat-item { animation: fadeInUp 0.6s calc(0.3s + var(--i) * 0.12s) both; }
+
+  /* RESPONSIVE */
+  @media(max-width:900px) {
+    .hero { grid-template-columns:1fr; }
+    .hero-right { display:none; }
+    .about-grid,.featured-body,.siemens-inner,.fin-grid,.edu-grid { grid-template-columns:1fr; gap:2.5rem; }
+    .about-aside { border-left:none; padding-left:0; border-top:1px solid rgba(255,255,255,0.08); padding-top:2.5rem; }
+    .projects-grid { grid-template-columns:1fr 1fr; }
+    .siemens-left { position:static; }
+    section { padding:4rem 6%; }
+  }
+  @media(max-width:600px) {
+    .projects-grid { grid-template-columns:1fr; }
+    .nav-links { display:none; }
+    .hero-left { padding:7rem 6% 4rem; }
+    .metrics-row { grid-template-columns:1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Ritika Raj</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#featured">Analysis</a>
+    <a href="#finlatics">Investment</a>
+    <a href="#siemens">Experience</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Finance & FP&A Portfolio</div>
+    <h1>Ritika<br><em>Raj</em></h1>
+    <p class="hero-desc">PGDM candidate specialising in financial analysis, working capital management, and data-driven decision-making. Translating numbers into clarity.</p>
+    <div class="hero-edu">
+      🎓 &nbsp;Great Lakes Institute of Management, Chennai &nbsp;·&nbsp; CGPA 3.44 / 4
+    </div>
+    <a href="#featured" class="hero-cta">Explore Work →</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-inner">
+      <div class="hero-right-title">At a Glance</div>
+      <div class="stat-grid">
+        <div class="stat-item" style="--i:0">
+          <div class="stat-num">₹100M+</div>
+          <div class="stat-label">Bank Guarantees Tracked</div>
+        </div>
+        <div class="stat-item" style="--i:1">
+          <div class="stat-num">30%</div>
+          <div class="stat-label">Processing Time Reduced</div>
+        </div>
+        <div class="stat-item" style="--i:2">
+          <div class="stat-num">3.44</div>
+          <div class="stat-label">CGPA at GLIM</div>
+        </div>
+        <div class="stat-item" style="--i:3">
+          <div class="stat-num">82.8%</div>
+          <div class="stat-label">B.Com (Hons.) Score</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="section-tag">Who I Am</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="section-title">Finance mind.<br>Analytical instinct.</h2>
+      <p class="about-text">Finance-focused PGDM candidate at Great Lakes Institute of Management Chennai (CGPA: 3.44/4), with hands-on experience in working capital management, financial reporting, and business analysis. I thrive on turning complex financial data into clear, actionable insights — whether through dashboards, ratio analysis, or process improvements.<br><br>My work spans real-world corporate finance at Siemens to academic deep-dives in sector performance and investment strategy. Actively pursuing a career in FP&amp;A and corporate finance, where data meets strategic decision-making.</p>
+      <div class="skills-list">
+        <span class="skill-chip">SAP</span>
+        <span class="skill-chip">Excel</span>
+        <span class="skill-chip">Power BI</span>
+        <span class="skill-chip">Ratio Analysis</span>
+        <span class="skill-chip">FP&amp;A</span>
+        <span class="skill-chip">Working Capital</span>
+        <span class="skill-chip">Portfolio Management</span>
+        <span class="skill-chip">Variance Analysis</span>
+      </div>
+    </div>
+    <div class="about-aside">
+      <div class="about-detail">
+        <div class="about-detail-label">Programme</div>
+        <div class="about-detail-val">PGDM (2025–27)<br>Great Lakes Institute of Management, Chennai</div>
+      </div>
+      <div class="about-detail">
+        <div class="about-detail-label">Undergraduate</div>
+        <div class="about-detail-val">B.Com (Hons.) – Daulat Ram College<br>82.8%</div>
+      </div>
+      <div class="about-detail">
+        <div class="about-detail-label">Industry Experience</div>
+        <div class="about-detail-val">Siemens – Finance Operations</div>
+      </div>
+      <div class="about-detail">
+        <div class="about-detail-label">Core Interests</div>
+        <div class="about-detail-val">FP&amp;A · Corporate Finance · Investment Analysis</div>
+      </div>
+      <div class="about-detail">
+        <div class="about-detail-label">Recognition</div>
+        <div class="about-detail-val">🏆 Ideathon Winner – Great Lakes Institute of Management</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="education">
+  <div class="section-tag">Academic Background</div>
+  <h2 class="section-title">Education</h2>
+  <p class="section-intro">A strong academic foundation across management and commerce, building the analytical depth needed for finance roles.</p>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="degree">Post Graduate Diploma in Management</div>
+      <div class="institution">Great Lakes Institute of Management · Chennai</div>
+      <div class="years">2025 – 2027 &nbsp;·&nbsp; Ongoing</div>
+      <div class="score-pill dark">
+        <span>CGPA</span>
+        <span class="score-num">3.44 / 4.0</span>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="degree">B.Com (Honours)</div>
+      <div class="institution">Daulat Ram College · Delhi University</div>
+      <div class="years">Completed</div>
+      <div class="score-pill outline">
+        <span>Score</span>
+        <span class="score-num">82.8%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED: Financial Statement Analysis -->
+<section id="featured" class="featured">
+  <div class="section-tag">Featured Project</div>
+  <h2 class="section-title">Financial Statement<br>Analysis</h2>
+  <p class="section-intro">A deep comparative study of three jewellery-sector firms — examining efficiency, leverage, and cash flow through a rigorous ratio-analysis framework.</p>
+  <div class="featured-card">
+    <h3>Jewellery Sector – FADM Project</h3>
+    <div class="subtitle">Comparative Financial Analysis · Excel</div>
+    <div class="companies-row">
+      <span class="company-tag">Kalyan Jewellers</span>
+      <span class="company-tag">PC Jeweller</span>
+      <span class="company-tag">Thangamayil Jewellery</span>
+    </div>
+    <div class="featured-body">
+      <div>
+        <p>The jewellery industry is one of the most working-capital intensive sectors in India — performance hinges on inventory management, leverage decisions, and cash conversion cycles. This project examined the financials of three listed firms through a multi-metric lens.</p>
+        <p style="margin-top:1.2rem;">Analysed ROE, ROCE, EBITDA margins, debt-equity ratios, inventory turnover, and receivables — then benchmarked all three companies to reveal who was truly efficient, and who was masking underperformance behind revenue figures.</p>
+        <div class="metrics-row">
+          <div class="metric-item">
+            <div class="metric-num">ROE</div>
+            <div class="metric-desc">Return on Equity</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num">ROCE</div>
+            <div class="metric-desc">Capital Efficiency</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num">D/E</div>
+            <div class="metric-desc">Leverage & Risk</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <ul class="insight-list">
+          <li>Higher inventory turnover correlated directly with stronger cash flow efficiency — not just revenue size</li>
+          <li>High debt levels introduced financial risk even in companies reporting strong top-line growth</li>
+          <li>Working capital management was the primary differentiator across all three firms</li>
+          <li>Profitability alone proved insufficient — cash flow efficiency was the more reliable indicator</li>
+          <li>Developed a reusable evaluation framework applicable to any capital-intensive sector</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINLATICS – EXPANDED -->
+<section id="finlatics" class="finlatics">
+  <div class="section-tag">Investment Program · Finlatics</div>
+  <h2 class="section-title" style="color:var(--cream);">Portfolio &<br>Investment Analysis</h2>
+  <p class="section-intro">Applied financial and investment concepts in live-market simulations — building practical exposure to equity research, portfolio management, and private equity analysis.</p>
+  <div class="fin-grid">
+    <div class="fin-card">
+      <div class="fin-card-icon">📊</div>
+      <h4>Virtual Equity Portfolio Management</h4>
+      <p>Managed a simulated equity portfolio, tracking performance metrics and adjusting allocations in response to market movements and financial data signals.</p>
+    </div>
+    <div class="fin-card">
+      <div class="fin-card-icon">🔍</div>
+      <h4>Sectoral & Company Research</h4>
+      <p>Conducted in-depth sector-level research to guide capital allocation decisions — evaluating companies on both financial fundamentals and strategic positioning.</p>
+    </div>
+    <div class="fin-card">
+      <div class="fin-card-icon">🏢</div>
+      <h4>Private Equity Case Analysis</h4>
+      <p>Evaluated PE scenarios by assessing business models, revenue drivers, and risk-return profiles — building the analytical lens used in investment banking and PE due diligence.</p>
+    </div>
+    <div class="fin-card">
+      <div class="fin-card-icon">⚖️</div>
+      <h4>Portfolio Rebalancing & Diversification</h4>
+      <p>Applied diversification and rebalancing concepts, understanding how macroeconomic signals influence allocation decisions and portfolio-level risk exposure.</p>
+    </div>
+  </div>
+  <div class="fin-learnings">
+    <h4>Key Takeaways</h4>
+    <ul class="fin-learn-list">
+      <li>Sector allocation is the single biggest driver of portfolio-level performance</li>
+      <li>Macroeconomic trends must be read alongside company fundamentals — neither is sufficient alone</li>
+      <li>Diversification reduces risk but requires continuous, active monitoring to remain effective</li>
+      <li>Sound investment decisions require financial analysis combined with broader market understanding</li>
+    </ul>
+  </div>
+</section>
+
+<!-- OTHER PROJECTS -->
+<section id="projects" class="projects">
+  <div class="section-tag">Other Projects</div>
+  <h2 class="section-title">More Work</h2>
+  <p class="section-intro">Analytics, dashboards, and strategic competition — a range of projects across different domains.</p>
+  <div class="projects-grid">
+    <div class="proj-card">
+      <div class="proj-icon">📈</div>
+      <h3>Business Performance Dashboard</h3>
+      <p>Built dashboards at Master's Union to track learner engagement and completion metrics across cohorts, enabling proactive intervention and structured program management.</p>
+      <div class="proj-tools">
+        <span class="tool-badge">Excel</span>
+        <span class="tool-badge">Power BI</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-icon">🏆</div>
+      <h3>Ideathon – Marketing Strategy</h3>
+      <p>Developed a full marketing strategy for a new product concept — brand positioning, tagline, logo, and campaign execution. Won the competition at Great Lakes Institute of Management.</p>
+      <div class="proj-tools">
+        <span class="tool-badge">Strategy</span>
+        <span class="tool-badge">Branding</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-icon">💼</div>
+      <h3>Working Capital Operations</h3>
+      <p>Managed AR/AP, bank guarantees, and reconciliation at Siemens using SAP — improving processing efficiency by 30% and strengthening financial compliance.</p>
+      <div class="proj-tools">
+        <span class="tool-badge">SAP</span>
+        <span class="tool-badge">Excel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIEMENS EXPERIENCE -->
+<section id="siemens" class="siemens">
+  <div class="siemens-inner">
+    <div class="siemens-left">
+      <div class="section-tag">Work Experience</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:2.3rem;line-height:1.15;margin-bottom:1rem;">Working Capital &amp; Finance Operations</h2>
+      <p style="color:var(--muted);font-size:0.93rem;line-height:1.8;">Managed end-to-end AR/AP processes, bank guarantee tracking, and cross-functional financial reconciliation — delivering measurable improvements in operational efficiency and compliance.</p>
+      <div class="siemens-badge">Siemens</div>
+    </div>
+    <div class="siemens-right">
+      <div class="impact-card">
+        <div class="impact-card-num">30%</div>
+        <div>
+          <h4>Processing Time Reduction</h4>
+          <p>Streamlined invoicing workflows and financial processes, cutting processing time by 30% and reducing delays across reporting timelines.</p>
+        </div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-card-num">₹100M+</div>
+        <div>
+          <h4>Bank Guarantees Managed</h4>
+          <p>Tracked and monitored bank guarantees exceeding ₹100M, ensuring compliance, reducing financial risk exposure, and maintaining accurate liability records.</p>
+        </div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-card-num">AR/AP</div>
+        <div>
+          <h4>End-to-End Cycle Management</h4>
+          <p>Managed full accounts receivable and payable cycles using SAP, conducted variance analysis, and coordinated with international teams to resolve discrepancies.</p>
+        </div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-card-num">✓</div>
+        <div>
+          <h4>Compliance & Risk Reduction</h4>
+          <p>Strengthened financial compliance practices and improved vendor relationships through structured reconciliation and proactive communication.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-name">Ritika Raj</div>
+    <div class="footer-tagline">Finance & FP&A · PGDM Candidate · Great Lakes Institute of Management, Chennai</div>
+  </div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#featured">Projects</a>
+    <a href="#siemens">Experience</a>
+  </div>
+</footer>
+
+</body>
+</html>
